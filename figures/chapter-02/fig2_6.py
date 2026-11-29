@@ -2,7 +2,7 @@ from figlib import *
 F = Fig(9.6, 3.9)
 steps = [("1 Build", "wallet sets nonce,\ngas limit, fees"), ("2 Sign", "secp256k1 key\nsigns the payload"),
          ("3 Broadcast", "RPC node checks it\nand gossips it"), ("4 Include", "proposer picks it\nfor a 12 s slot"),
-         ("5 Execute", "every node runs it;\nreceipt and logs"), ("6 Finalize", "two epochs later,\nabout 12.8 minutes")]
+         ("5 Execute", "every node runs it;\nreceipt and logs"), ("6 Finalize", "13 to 19 minutes\nafter inclusion")]
 BW, H, Y = 140, 95, 190
 cols = ["blue", "blue", "amber", "amber", "green", "green"]
 for i, ((t, s), c) in enumerate(zip(steps, cols)):

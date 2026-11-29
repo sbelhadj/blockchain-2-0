@@ -1,0 +1,6 @@
+offset  safe after          final after
+     0   32 slots   6.4 min   64 slots  12.8 min
+     1   63 slots  12.6 min   95 slots  19.0 min
+    16   48 slots   9.6 min   80 slots  16.0 min
+    31   33 slots   6.6 min   65 slots  13.0 min
+average time to finality over all offsets: 15.9 min

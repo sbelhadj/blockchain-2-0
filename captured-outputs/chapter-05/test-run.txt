@@ -45,13 +45,13 @@ Running Mocha tests
 
   SimpleAMM
       1 WETH -> 2961.474103 tUSD
-    ✔ pays out according to x * y = k with a 0.3% fee
+    ✔ pays out according to x * y = k with a 0.3% fee (74ms)
     ✔ never lets k decrease
     ✔ reverts when the output falls below the trader's minimum
 
   LendingPool
       health factor after borrowing 5,000: 1.2
-    ✔ lets Bob borrow up to 75% of his collateral value
+    ✔ lets Bob borrow up to 75% of his collateral value (46ms)
     ✔ refuses to liquidate a healthy position
       health factor before: 0.96
       liquidator repaid 2,500 tUSD, received 1.3125 WETH
@@ -61,19 +61,31 @@ Running Mocha tests
     ✔ blocks withdrawals that would make the position unhealthy
 
   LendingPoolWithInterest (Exercise 5.4 solution)
-    ✔ rate model: 2% at 0, 7% at 50%, 10% at 80%, 60% at 100%
+    ✔ rate model: 2% at 0, 7% at 50%, 10% at 80%, 60% at 100% (56ms)
       debt after 1 year:     5350.0 tUSD
       lender after 1 year:   10350.0 tUSD
     ✔ charges 7% a year at 50% utilization and pays the lender
     ✔ lets a lender withdraw only what is not lent out
       health factor after 90 days: 0.96147593139656551
     ✔ makes a position liquidatable through interest alone
-    ✔ does not liquidate at exactly 1.0, does just below
+    ✔ does not liquidate at exactly 1.0, does just below (41ms)
     ✔ clears the debt exactly on full repayment
 
+  Flash-loan price manipulation
+      AMM price mid-attack $47,892, price the pool used $47,892
+      borrowed 359,190 tUSD against 10 WETH worth $30,000
+      Mallory keeps 357,026 tUSD; net of the 10 WETH she leaves: +$327,026
+      unbacked debt left in the pool: $329,190
+    ✔ drains a pool that prices collateral from AMM reserves (115ms)
+      AMM price mid-attack $47,892, price the pool used $3,000
+      borrowed 22,500 tUSD against 10 WETH worth $30,000
+      Mallory keeps 20,336 tUSD; net of the 10 WETH she leaves: -$9,664
+      unbacked debt left in the pool: $0
+    ✔ gains nothing against the same pool priced by a feed (97ms)
 
-  14 passing
+
+  16 passing (590ms)
 
 
-44 passing (30 solidity, 14 mocha)
+46 passing (30 solidity, 16 mocha)
 

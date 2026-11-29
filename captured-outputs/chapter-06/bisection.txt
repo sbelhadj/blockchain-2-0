@@ -1,0 +1,14 @@
+trace length       1,048,576 steps
+proposer's claim   correct up to step 700,000, wrong after it
+round  1: state at step   524,288  agree
+round  2: state at step   786,432  disagree
+round  3: state at step   655,360  agree
+...
+round 18: state at step   700,004  disagree
+round 19: state at step   700,002  disagree
+round 20: state at step   700,001  disagree
+after 20 rounds the dispute is one step: 700,000 -> 700,001
+L1 executes step 700,000 from the agreed state
+  proposer claimed  0x93fe4cde8f40dbcb...
+  L1 computed       0xae3c80d4aab85eb6...
+verdict: proposer loses its bond

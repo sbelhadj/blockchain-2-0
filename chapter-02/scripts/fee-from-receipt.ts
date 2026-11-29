@@ -1,4 +1,4 @@
-// Listing 2.2: rebuild a transaction's fee from its receipt and its block.
+// Listing 2.7: rebuild a transaction's fee from its receipt and its block.
 // Usage: RPC_URL=<endpoint> TX=0x... npx tsx scripts/fee-from-receipt.ts
 import { JsonRpcProvider, formatEther, formatUnits } from "ethers";
 

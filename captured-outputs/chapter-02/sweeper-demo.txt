@@ -1,0 +1,11 @@
+
+victim before          5.0 ETH, 1000.0 DEMO
+authorization          target 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512, chainId 31337
+victim code            0xef0100e7f1725e7734ce288f8367e1bb143e90bb3f0512
+sweep sent by thief    gasUsed 60776
+victim after           0.0 ETH, 0.0 DEMO
+thief received tokens  1000.0 DEMO
+victim after gift      0.0 ETH, 0.0 DEMO
+thief ETH gained       5.999954611510297792 ETH (minus its gas)
+victim's own clear tx  rejected: Sender doesn't have enough funds to send tx.
+after helper clears    code 0x

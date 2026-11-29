@@ -1,20 +1,25 @@
 from figlib import *
-F = Fig(9.6, 4.4)
-def b(x, y, w, h, col, t, s):
-    F.box(x, y, w, h, color=col); own = (x, y, x + w, y + h)
-    F.text(x + w / 2, y + h - 24, t, size=9.4, weight="bold", owner=own)
-    F.text(x + w / 2, y + 30, s, size=8, owner=own)
-b(330, 280, 300, 100, "blue", "Consensus client", "Lighthouse, Prysm, Teku, Nimbus,\nLodestar, Grandine")
-b(330, 70, 300, 100, "green", "Execution client", "Geth, Nethermind, Besu,\nErigon, Reth")
-F.arrow(480, 280, 480, 170); F.arrow(500, 170, 500, 280)
-F.text(560, 225, "Engine API\n(authenticated)", size=8.2, color=GREY)
-b(700, 280, 230, 100, "amber", "Validator client", "holds signing keys,\nproposes and attests")
-F.arrow(700, 330, 630, 330)
-b(20, 280, 240, 100, "grey", "Consensus p2p network", "blocks, attestations")
-b(20, 70, 240, 100, "grey", "Execution p2p network", "transaction gossip")
-F.arrow(260, 330, 330, 330); F.arrow(330, 310, 260, 310)
-F.arrow(260, 120, 330, 120); F.arrow(330, 100, 260, 100)
-b(700, 70, 230, 100, "white", "Wallets, dApps, scripts", "JSON-RPC: eth_call,\neth_sendRawTransaction")
-F.arrow(700, 120, 630, 120)
-F.crop(55, 395)
+# One ETH transfer, from signature to finality (Section 2.5.4)
+F = Fig(9.6, 4.6)
+stages = [("Signed", "in the wallet", "grey"), ("Pending", "in mempools", "amber"),
+          ("Included", "in the head block", "blue"), ("Safe", "justified checkpoint", "blue"),
+          ("Finalized", "finalized checkpoint", "green")]
+when = ["0 s", "about 1 s", "next slot, 12 s or less", "inclusion + 6.4 to 12.6 min", "inclusion + 12.8 to 19 min"]
+undo = ["yes: it has not\nleft the wallet", "replace with a\nhigher fee, or dropped", "a reorg of recent\nblocks can drop it",
+        "only a long split or\nmisbehaving validators", "only by burning a\nthird of all stake"]
+tag = ["", "no block number yet", "tag: latest", "tag: safe", "tag: finalized"]
+BW, BH, Y = 150, 78, 250
+for i, ((t, s, c), w, u, g) in enumerate(zip(stages, when, undo, tag)):
+    x = 18 + i * (BW + 37)
+    F.box(x, Y, BW, BH, color=c); own = (x, Y, x + BW, Y + BH)
+    F.text(x + BW / 2, Y + BH - 22, t, size=10, weight="bold", owner=own)
+    F.text(x + BW / 2, Y + 24, s, size=8.4, owner=own)
+    if i: F.arrow(x - 37, Y + BH / 2, x, Y + BH / 2)
+    F.text(x + BW / 2, Y + BH + 22, w, size=8.4, weight="bold", color=INK)
+    F.box(x + 8, 140, BW - 16, 62, color="white"); own2 = (x + 8, 140, x + BW - 8, 202)
+    F.text(x + BW / 2, 171, u, size=7.8, color=INK, owner=own2)
+    if g: F.text(x + BW / 2, 118, g, size=8, color=GREY, style="italic")
+F.text(18, 222, "Can it still be undone?", size=8.6, weight="bold", color=GREY, ha="left")
+F.text(18 + 5 * (BW + 37) - 37, Y + BH + 22, "", size=8)
+F.crop(100, 372)
 print(F.save("Figure_2_7.png"))

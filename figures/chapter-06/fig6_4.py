@@ -1,17 +1,38 @@
 from figlib import *
-F = Fig(9.6, 3.8)
-rows = ["Where it lives", "Visible to the EVM", "Kept by nodes", "Priced by", "Typical use"]
-cols = [("Calldata", "blue", ["inside the transaction, in\nevery block forever", "yes", "permanently (as history)", "regular gas, 16 per\nnon-zero byte", "inputs to contracts"]),
-        ("Blobs (EIP-4844)", "green", ["sidecar of about 128 KB,\ncommitted in the block", "no: only a commitment\n(BLOBHASH)", "about 18 days", "separate blob base fee", "rollup batch data"])]
-F.text(120, 340, "", size=8)
-for i, r in enumerate(rows):
-    y = 270 - i * 55
-    F.box(20, y, 190, 48, color="grey", lw=0.8); F.text(115, y + 24, r, size=8.6, weight="bold", owner=(20, y, 210, y + 48))
-for j, (name, col, vals) in enumerate(cols):
-    x = 230 + j * 350
-    F.box(x, 325, 330, 40, color=col); F.text(x + 165, 345, name, size=9.6, weight="bold", owner=(x, 325, x + 330, 365))
-    for i, v in enumerate(vals):
-        y = 270 - i * 55
-        F.box(x, y, 330, 48, color="white", lw=0.8); F.text(x + 165, y + 24, v, size=8.1, owner=(x, y, x + 330, y + 48))
-F.crop(45, 375)
+# Bisection over the toy trace of Listing bisection.py (Section 6.3.5)
+F = Fig(9.6, 4.8)
+N = 1_048_576
+X0, X1 = 150, 760
+sx = lambda v: X0 + (X1 - X0) * v / N
+rows = [("start", 0, N, None), ("round 1", 524_288, N, "agree at 524,288"),
+        ("round 2", 524_288, 786_432, "disagree at 786,432"),
+        ("round 3", 655_360, 786_432, "agree at 655,360")]
+Y, H, GAP = 400, 26, 50
+for i, (label, lo, hi, note) in enumerate(rows):
+    y = Y - i * GAP
+    F.text(X0 - 12, y + H / 2, label, size=8.6, weight="bold", ha="right")
+    if lo > 0:
+        F.box(X0, y, sx(lo) - X0, H, color="green", round_=2)
+    F.box(sx(lo), y, sx(hi) - sx(lo), H, color="red", round_=2)
+    if hi < N:
+        F.box(sx(hi), y, X1 - sx(hi), H, color="grey", round_=2)
+    if note:
+        F.text(X1 + 8, y + H / 2, note, size=7.8, color=GREY, ha="left")
+F.text(X0, Y + H + 16, "step 0", size=7.8, color=GREY, ha="left")
+F.text(X1, Y + H + 16, "step 1,048,576", size=7.8, color=GREY, ha="right")
+F.text((X0 + X1) / 2, 222, "... 16 more rounds, each halving the red range ...",
+       size=8.4, color=GREY, style="italic")
+# final: one step
+yb = 80
+F.box(150, yb, 330, 72, color="red"); o = (150, yb, 480, yb + 72)
+F.text(315, yb + 50, "round 20: one disputed step", size=9, weight="bold", owner=o)
+F.text(315, yb + 22, "agreed at 700,000, disputed at 700,001", size=8.2, owner=o)
+F.arrow(480, yb + 36, 540, yb + 36)
+F.box(540, yb, 360, 72, color="blue"); o2 = (540, yb, 900, yb + 72)
+F.text(720, yb + 50, "L1 contract executes that step", size=9, weight="bold", owner=o2)
+F.text(720, yb + 22, "result differs from the claim: bond lost", size=8.2, owner=o2)
+F.box(150, 180, 22, 14, color="green", round_=2); F.text(178, 187, "both agree", size=7.8, ha="left")
+F.box(270, 180, 22, 14, color="red", round_=2); F.text(298, 187, "still disputed", size=7.8, ha="left")
+F.box(410, 180, 22, 14, color="grey", round_=2); F.text(438, 187, "already disagree, ignored", size=7.8, ha="left")
+F.crop(66, 450)
 print(F.save("Figure_6_4.png"))

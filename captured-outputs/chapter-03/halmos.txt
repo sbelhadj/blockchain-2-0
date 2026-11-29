@@ -1,0 +1,12 @@
+Running 4 tests for contracts/security/VaultSpec.t.sol:VaultSpec
+[PASS] check_attackerGainsNothing(uint256) (paths: 2, time: 0.12s, bounds: [])
+Counterexample: 
+    p_honest_uint256_66509cc_00 = 0x29a2241af62c0000
+Counterexample: 
+    p_honest_uint256_66509cc_00 = 0x2000000000000000
+Counterexample: 
+    p_honest_uint256_66509cc_00 = 0x1000000000000000
+[FAIL] check_attackerGainsNothingWeak(uint256) (paths: 4, time: 0.20s, bounds: [])
+[PASS] check_secondWithdrawalPaysNothing(uint256) (paths: 1, time: 0.05s, bounds: [])
+[PASS] check_withdrawPaysRecordedBalance(uint256,uint256) (paths: 2, time: 0.12s, bounds: [])
+Symbolic test result: 3 passed; 1 failed; time: 0.55s

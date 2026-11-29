@@ -1,0 +1,8 @@
+DepositBoxV1 -> DepositBoxV2Appended
+  slot 0  totalDeposits (uint256)    totalDeposits (uint256)    ok
+  slot 1  balanceOf (mapping)        balanceOf (mapping)        ok
+  slot 2  -                          feeBps (uint256)           ok
+DepositBoxV1 -> DepositBoxV2Reordered
+  slot 0  totalDeposits (uint256)    balanceOf (mapping)        CONFLICT
+  slot 1  balanceOf (mapping)        totalDeposits (uint256)    CONFLICT
+  slot 2  -                          feeBps (uint256)           ok

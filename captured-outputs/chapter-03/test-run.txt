@@ -1,4 +1,5 @@
-No contracts to compile
+
+Compiled 1 Solidity file with solc 0.8.34 (evm target: osaka)
 
 Running Solidity tests
 
@@ -67,6 +68,20 @@ Running Solidity tests
 Running Mocha tests
 
 
+  Denial of service
+      king after bob's 10 ETH bid: still the blocker
+    ✔ a king that refuses refunds freezes the push version (47ms)
+    ✔ the pull version keeps working
+      distribute() with 100 payees: 2510818 gas
+      distribute() with 200 payees: 4998218 gas
+      about 24874 gas per payee; the cap is passed near 673 payees
+      attacker's gas to register 683 payees: 16536083
+      distribute() with 683 payees: Transaction ran out of gas
+      with gasLimit 30,000,000: exceeds transaction gas cap of 16777216
+    ✔ an unbounded loop stops fitting in a transaction (438ms)
+      one page of 200 payees: 4998821 gas
+    ✔ the paged version always fits (399ms)
+
   Escrow
     ✔ moves through the happy path; the seller withdraws
     ✔ rejects the wrong amount
@@ -75,6 +90,13 @@ Running Mocha tests
     ✔ lets the agent cancel, and the buyer withdraws
     ✔ lets the buyer reclaim only after the deadline
     ✔ cannot be blocked by a seller that rejects ether
+
+  Escrow: repeated withdrawal attempts
+      second withdraw: reverted with NothingOwed(seller)
+    ✔ pays once, then refuses with NothingOwed
+      re-entrant cash-out: reverted with PaymentFailed
+      still owed 1.0 ETH; escrow holds 1.0 ETH
+    ✔ blocks a seller contract that re-enters withdraw
 
   Exercise 3.3, Lottery
     ✔ A1: anyone can pick the winner, at a moment they choose
@@ -121,6 +143,18 @@ Running Mocha tests
     ✔ one rejecting recipient blocks every push payout
     ✔ pull payouts let honest recipients withdraw
 
+  Upgrade risks
+      V1: alice 5.0 ETH, total 8.0 ETH
+      V2 reordered: alice 0.0 ETH, total 0.0 ETH
+      raw slot 0 still holds 8.0 ETH; proxy holds 8.0 ETH
+      alice's withdrawal of 1 ETH: reverted with Insufficient(1 ETH, 0)
+      a new 1 ETH deposit goes in and out; the old 8.0 ETH stay stranded
+    ✔ a reordered layout reads old values from the wrong slots (44ms)
+      V2 appended: alice withdrew her 5 ETH; total now 3.0 ETH
+    ✔ an appended layout keeps every value (40ms)
+      mallory upgraded the proxy and took 8.0 ETH
+    ✔ an unguarded upgrade hands the proxy to anyone
+
   Voting (Exercise 3.2 solution)
     ✔ counts votes and names the winner after closing
     ✔ rejects unregistered, repeat and unknown-candidate votes
@@ -132,8 +166,8 @@ Running Mocha tests
     ✔ reverts NoBalance when withdrawing nothing
 
 
-  35 passing
+  44 passing (2s)
 
 
-79 passing (44 solidity, 35 mocha)
+88 passing (44 solidity, 44 mocha)
 

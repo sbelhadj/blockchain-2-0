@@ -1,7 +1,7 @@
-# Figure 2.5 is drawn from the captured output of Listing 2.4.
+# Figure 2.5 is drawn from the captured output of Listing 2.7.
 import re
 from figlib import *
-cap = open("../../captured-outputs/chapter-02/listing-2-2.txt").read()
+cap = open("../../captured-outputs/chapter-02/listing-2-7.txt").read()
 g = lambda k: re.search(k + r"\s+([\d.]+)", cap).group(1)
 gas, base, eff = int(g("gasUsed")), float(g("block baseFee")), float(g("effective price"))
 tip = eff - base

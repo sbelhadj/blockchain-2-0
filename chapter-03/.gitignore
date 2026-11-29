@@ -32,3 +32,7 @@
 
 # Local Ignition deployments
 /ignition/deployments/chain-31337
+
+# Foundry output (Halmos and branch coverage)
+/out-forge
+/cache-forge

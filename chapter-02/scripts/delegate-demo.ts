@@ -1,4 +1,4 @@
-// Listing 2.5: give an EOA contract code with EIP-7702, use it, then remove it.
+// Listing 2.13: give an EOA contract code with EIP-7702, use it, then remove it.
 // Usage: npx hardhat run scripts/delegate-demo.ts --network localhost
 import { network } from "hardhat";
 import { HDNodeWallet, ZeroAddress, parseEther } from "ethers";

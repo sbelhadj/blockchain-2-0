@@ -1,0 +1,17 @@
+# Used by Halmos (Section 3.7.7) and tools/branch-coverage.sh. Hardhat ignores it.
+[profile.default]
+src = "contracts"
+test = "contracts"
+out = "out-forge"
+cache_path = "cache-forge"
+libs = ["node_modules"]
+solc_version = "0.8.34"
+evm_version = "prague"
+remappings = [
+  "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+  "@openzeppelin/contracts-upgradeable/=node_modules/@openzeppelin/contracts-upgradeable/",
+  "forge-std/=node_modules/forge-std/src/",
+]
+
+[lint]
+lint_on_build = false

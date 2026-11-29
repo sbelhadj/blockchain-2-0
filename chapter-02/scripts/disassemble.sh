@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Listing 2.1: what the compiler makes of Adder.add (requires solc 0.8.34 on PATH).
+# Listing 2.4: what the compiler makes of Adder.add (requires solc 0.8.34 on PATH).
 set -euo pipefail
 echo "== function selector"
 solc --hashes contracts/Adder.sol | tail -1
