@@ -1,4 +1,4 @@
-// Listing 2.3: what the world state holds for one account.
+// Listing 2.11: what the world state holds for one account.
 // Usage: RPC_URL=<endpoint> ADDRESS=0x... npx tsx scripts/account-info.ts
 import { JsonRpcProvider, formatEther, formatUnits, keccak256 } from "ethers";
 

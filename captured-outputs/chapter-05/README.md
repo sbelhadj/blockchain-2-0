@@ -6,3 +6,5 @@ solc 0.8.34, OpenZeppelin 5.6.1, Python 3.12.3.
 - approve-flow.txt, permit-flow.txt: npx hardhat run scripts/<name>.ts
 - read-feed-local.txt: npx tsx scripts/read-feed.ts without FEED (mock feed)
 - amm.txt: python3 tools/amm.py
+
+Second technical review, 29 November 2026: test-run recaptured with OracleAttack.ts (46 tests); wrong-price (Listing 5.7) added.

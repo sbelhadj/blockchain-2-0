@@ -1,4 +1,4 @@
-// Listing 2.4: reading "private" contract storage directly from the state.
+// Listing 2.12: reading "private" contract storage directly from the state.
 // Usage: npx hardhat run scripts/read-storage.ts
 import { network } from "hardhat";
 import { AbiCoder, keccak256, toBigInt } from "ethers";

@@ -1,0 +1,9 @@
+
+baseline noop()              gasUsed 21672
+case          what it does                 gasUsed   extra  Table 2.4
+create        zero to non-zero, cold         43706   22034      22100
+update        non-zero to non-zero, cold     26641    4969       5000
+updateTwice   same slot written twice        26919    5247       5100
+readOnce      one cold read                  23772    2100       2100
+readTwice     cold read, then warm read      24059    2387       2200
+clear         non-zero to zero, refund       21884     212        200

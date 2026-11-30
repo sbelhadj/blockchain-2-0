@@ -1,0 +1,9 @@
+
+
+true price $2,500: Bob may borrow 1,875 tUSD
+feed reports $5,000: Bob borrows 3,750 tUSD
+feed corrected: health factor 0.533
+liquidation: repays 1,875 tUSD, receives 0.7875 WETH (worth 1,968.75)
+Bob is left with 1,875 tUSD debt against 0.2125 WETH (worth 531.25)
+shortfall the lenders carry: 1,343.75 tUSD
+feed silent for two hours: Carol's borrow reverts with StalePrice

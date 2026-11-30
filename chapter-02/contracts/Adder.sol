@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 /// @title Adder
-/// @notice Used in Listing 2.1 to look at the bytecode the compiler produces.
+/// @notice Used in Listing 2.4 to look at the bytecode the compiler produces.
 /// @dev Kept as small as possible so the dispatcher is easy to read.
 contract Adder {
     /// @notice Adds two numbers; reverts on overflow.

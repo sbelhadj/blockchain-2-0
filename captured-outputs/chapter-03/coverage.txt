@@ -8,7 +8,9 @@ exercises/TokenSale.sol                100.00 100.00  -
 gas/BalanceBook.sol                    100.00 100.00  -
 gas/ShipmentLogs.sol                   100.00 100.00  -
 security/Attacker.sol                  100.00 100.00  -
+security/DoS.sol                       100.00 100.00  -
 security/Payouts.sol                   100.00 100.00  -
+security/RejectingCaller.sol           100.00 100.00  -
 security/SecureVault.sol               100.00 100.00  -
 security/TxOrigin.sol                  100.00 100.00  -
 security/VulnerableVault.sol           100.00 100.00  -
@@ -20,6 +22,8 @@ solutions/AirdropFixed.sol             100.00 100.00  -
 solutions/TokenSaleFixed.sol           100.00 100.00  -
 security/AccessControlExamples.sol     100.00 100.00  -
 patterns/PaymentHub.sol                100.00 100.00  -
+basics/ReentrantSeller.sol             100.00 100.00  -
 patterns/EscrowFactory.sol             100.00 100.00  -
+patterns/DepositBox.sol                100.00 100.00  -
 patterns/PaymentHubUpgradeable.sol     100.00 100.00  -
 Total                                  100.00 100.00  

@@ -16,7 +16,8 @@ Change a pin only together with a re-run of every affected test and an errata en
 | TypeScript | 6.0.3 | project devDependency |
 | forge-std (Solidity tests) | 1.16.2 | `github:foundry-rs/forge-std#v1.16.2` |
 | Slither | 0.11.6 | `pip install slither-analyzer` |
-| Foundry forge (optional) | 1.5.1 | `foundryup`; used only by `tools/branch-coverage.sh` |
+| Foundry forge (optional) | 1.5.1 | `foundryup`; used by `tools/branch-coverage.sh` and to build the Halmos checks |
+| Halmos | 0.3.3 | `pip install halmos==0.3.3`; symbolic checks of Section 3.7.7 (added 29 November 2026) |
 | Python | 3.10 or later (verified on 3.12.3) | python.org |
 | React | 19.x | Lab 2 frontend |
 | Vite | 8.x | Lab 2 frontend |

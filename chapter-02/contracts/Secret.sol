@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 /// @title Secret
-/// @notice Used in Listing 2.4: "private" limits which contracts can read a
+/// @notice Used in Listing 2.12: "private" limits which contracts can read a
 ///         variable, not who can read the chain.
 /// @dev Never store a real secret like this. The storage layout is the lesson,
 ///      so the three variables stay in slots 0, 1 and 2.

@@ -7,6 +7,8 @@ export default defineConfig({
     profiles: {
       default: {
         version: "0.8.34",
+        // storageLayout lets scripts/storage-layout.ts print each contract's slots.
+        settings: { outputSelection: { "*": { "*": ["storageLayout"] } } },
       },
       production: {
         version: "0.8.34",

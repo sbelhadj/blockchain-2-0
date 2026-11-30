@@ -1,4 +1,4 @@
-// Listing 2.6: classify addresses as EOA, contract,
+// Listing 2.14: classify addresses as EOA, contract,
 // or EOA with an EIP-7702 delegation.
 // Usage: RPC_URL=<endpoint> npx tsx scripts/account-type.ts 0xA... 0xB... 0xC...
 import { JsonRpcProvider, getAddress } from "ethers";

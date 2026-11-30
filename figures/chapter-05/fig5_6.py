@@ -1,18 +1,28 @@
 from figlib import *
-F = Fig(9.6, 3.8)
-chain = [("Stablecoin", "depegs", "red"), ("Lending pool", "collateral worth\nless than assumed", "amber"),
-         ("Liquidations", "large sales of\ncollateral", "amber"), ("DEX pools", "prices pushed\nfurther down", "amber"),
-         ("Vaults and LPs", "losses for users\nwho never touched\nthe stablecoin", "red")]
-BW, H, Y = 160, 100, 160
-for i, (t, s, c) in enumerate(chain):
-    x = 15 + i * (BW + 32)
-    F.box(x, Y, BW, H, color=c); own = (x, Y, x + BW, Y + H)
-    F.text(x + BW / 2, Y + H - 22, t, size=9.2, weight="bold", owner=own)
-    F.text(x + BW / 2, Y + 34, s, size=7.9, owner=own)
-    if i: F.arrow(x - 32, Y + H / 2, x, Y + H / 2)
-F.line(15 + 3 * (BW + 32) + BW / 2, Y, 15 + 3 * (BW + 32) + BW / 2, 110)
-F.line(15 + 3 * (BW + 32) + BW / 2, 110, 15 + 1 * (BW + 32) + BW / 2, 110)
-F.arrow(15 + 1 * (BW + 32) + BW / 2, 110, 15 + 1 * (BW + 32) + BW / 2, Y)
-F.text(15 + 2 * (BW + 32) + BW / 2, 92, "lower DEX prices feed back into the oracle and trigger more liquidations", size=8, color=GREY, style="italic")
-F.crop(75, 275)
+# The flash-loan attack of Section 5.7.3, as measured in the test output
+F = Fig(9.6, 4.4)
+steps = [("1 Borrow", "900,000 tUSD from\nFlashLender"),
+         ("2 Buy WETH", "AMM price rises\n\\$3,000 to \\$47,892"),
+         ("3 Borrow", "10 WETH collateral\nyields 359,190 tUSD"),
+         ("4 Sell WETH", "AMM price returns\nto about \\$3,000"),
+         ("5 Repay", "900,000 tUSD plus\n810 tUSD fee")]
+cols = ["amber", "blue", "red", "blue", "amber"]
+BW, BH, Y = 152, 92, 220
+x0 = 30
+F.box(16, Y - 26, 5 * BW + 4 * 30 + 28, BH + 70, color="white")
+F.text(16 + (5 * BW + 4 * 30 + 28) / 2, Y + BH + 28, "one transaction: if any step fails, every step is undone",
+       size=8.6, color=GREY, style="italic")
+for i, ((t, s), c) in enumerate(zip(steps, cols)):
+    x = x0 + i * (BW + 30)
+    F.box(x, Y, BW, BH, color=c); own = (x, Y, x + BW, Y + BH)
+    F.text(x + BW / 2, Y + BH - 22, t, size=9.6, weight="bold", owner=own)
+    F.text(x + BW / 2, Y + 30, s, size=8.2, owner=own)
+    if i: F.arrow(x - 30, Y + BH / 2, x, Y + BH / 2)
+F.box(30, 92, 410, 64, color="green"); o1 = (30, 92, 440, 156)
+F.text(235, 136, "Mallory keeps 357,026 tUSD", size=9, weight="bold", owner=o1)
+F.text(235, 110, "and leaves 10 WETH (\\$30,000) behind", size=8.2, owner=o1)
+F.box(478, 92, 420, 64, color="red"); o2 = (478, 92, 898, 156)
+F.text(688, 136, "Pool left with \\$329,190 of debt", size=9, weight="bold", owner=o2)
+F.text(688, 110, "that no collateral covers", size=8.2, owner=o2)
+F.crop(80, 380)
 print(F.save("Figure_5_6.png"))

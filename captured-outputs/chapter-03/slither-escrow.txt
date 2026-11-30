@@ -1,0 +1,2 @@
+low and above   timestamp
+all findings    assembly, low-level-calls, pragma, solc-version, timestamp

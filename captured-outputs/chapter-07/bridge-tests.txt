@@ -1,0 +1,25 @@
+
+Compiled 1 Solidity file with solc 0.8.34 (evm target: osaka)
+Running Mocha tests
+
+
+  Lock-and-mint bridge
+      locked 1,000; minted 1,000 wTKN
+      the same message again: reverted with AlreadyProcessed
+    ✔ mints once for a real deposit signed by 2 of 3 validators (144ms)
+      2 stolen keys, no deposit: minted 100,000 wTKN
+      second forged mint the same day: reverted with CapExceeded
+    ✔ stolen keys mint without a deposit, up to the daily cap
+      buggy minter, 1 key twice: minted 50,000 wTKN
+      fixed minter, same signatures: NotEnoughSignatures(1, 2)
+    ✔ a duplicate-signature bug lets one key act as two (45ms)
+      mallory 100,000 wTKN, copycat 100,000 wTKN, no proof for either
+      inbox initialized with a real root: NotAcceptable(0x00...)
+    ✔ a zero trusted root accepts messages nobody proved (65ms)
+
+
+  4 passing (290ms)
+
+
+4 passing (4 mocha)
+
